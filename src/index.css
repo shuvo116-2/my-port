@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-operative-black: #07080a;
+  --color-operative-gunmetal: #14181d;
+  --color-operative-plate: #1f252c;
+  --color-operative-yellow: #ffc400;
+  --color-operative-steel: #5a7a99;
+  --color-operative-crimson: #b3121f;
+  --color-operative-text: #e8e8e8;
+}
+
+@layer base {
+  html {
+    background-color: #07080a;
+    color: #e8e8e8;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #07080a;
+    color: #e8e8e8;
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffc400;
+    outline-offset: 3px;
+  }
+}
+
+/* Carbon-fiber tactical weave */
+.carbon-fiber {
+  background-color: #0d1014;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.38) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.38) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+/* Brushed gunmetal surface */
+.brushed-metal {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(150deg, rgba(31, 37, 44, 0.92) 0%, rgba(16, 20, 25, 0.96) 55%, rgba(20, 24, 29, 0.94) 100%);
+}
+
+/* Angular clipped tactical dossier panel */
+.tactical-clip {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.tactical-clip-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+/* Subtle tactical scanlines */
+.tactical-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.024) 0px,
+    rgba(255, 255, 255, 0.024) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Fine film grain & vignette */
+.night-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.8'/%3E%3C/svg%3E");
+  opacity: 0.042;
+}
+
+.night-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(4, 5, 7, 0.42) 82%,
+    rgba(4, 5, 7, 0.78) 100%
+  );
+}
+
+/* Black & signal-yellow diagonal hazard stripe */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffc400 0px,
+    #ffc400 12px,
+    #07080a 12px,
+    #07080a 24px
+  );
+}
+
+/* Barcode decorative CSS stripe block */
+.tactical-barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0px,
+    currentColor 2px,
+    transparent 2px,
+    transparent 4px,
+    currentColor 4px,
+    currentColor 5px,
+    transparent 5px,
+    transparent 8px,
+    currentColor 8px,
+    currentColor 11px,
+    transparent 11px,
+    transparent 13px
+  );
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 24s linear infinite;
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes buttonRipple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: buttonRipple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #07080a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f3842;
+  border: 1px solid #5a7a99;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffc400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-light-sweep {
+    animation: none !important;
+  }
+}
